@@ -26,7 +26,7 @@ macro_rules! tuple_declare {
     ($tuple_id: ident,) => {};
     ($tuple_id: ident, $($idx: literal),* ; $idxn: literal) => {
         #[derive(Clone, Copy)]
-        struct ${concat(Tuple,$idxn)}<$(${concat(V,$idx)}: IntegralSize),*>{$(${concat(v,$idx)}: ${concat(V,$idx)},)*}
+        pub struct ${concat(Tuple,$idxn)}<$(${concat(V,$idx)}: IntegralSize),*>{$(${concat(v,$idx)}: ${concat(V,$idx)},)*}
         impl<$(${concat(V,$idx)}: [const] IntegralSize),*> const IntegralSize for ${concat(Tuple,$idxn)}<$(${concat(V,$idx)}),*> {
             fn size(&self) -> usize {
                 1 $(* self.${concat(v,$idx)}.size())*
@@ -62,7 +62,7 @@ macro_rules! tuple_declare {
 }
 
 #[derive(Clone, Copy)]
-struct Tuple0 {}
+pub struct Tuple0 {}
 impl const IntegralSize for Tuple0 {
     fn size(&self) -> usize {
         0

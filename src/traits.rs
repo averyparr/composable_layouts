@@ -11,6 +11,12 @@ pub trait TupleGet<const N: usize> {
     fn inner_get(self) -> Self::Elem;
 }
 
+#[const_trait]
+pub trait Appendable<AppendedT> {
+    type AfterAppendT;
+    fn append(self, to_append: AppendedT) -> Self::AfterAppendT;
+}
+
 pub(crate) trait IsSame<U> {
     const VALUE: bool = false;
 }
