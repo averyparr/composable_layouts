@@ -1,4 +1,4 @@
-use super::*;
+use super::definition::*;
 use crate::{Appendable, IntegralSize};
 
 macro_rules! pop {
@@ -30,11 +30,11 @@ macro_rules! impl_append {
     };
 }
 
-impl<V0: [const] IntegralSize> const Appendable<V0> for Tuple0 {
-    type AfterAppendT = Tuple1<V0>;
+impl<V0: [const] IntegralSize> const Appendable<V0> for ShapeTuple0 {
+    type AfterAppendT = ShapeTuple1<V0>;
     fn append(self, to_append: V0) -> Self::AfterAppendT {
-        Tuple1::new(to_append)
+        ShapeTuple1::new(to_append)
     }
 }
 
-impl_append!(Tuple ; 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0);
+impl_append!(ShapeTuple ; 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0);

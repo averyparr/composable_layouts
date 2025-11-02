@@ -1,3 +1,4 @@
+use super::definition::*;
 use crate::traits::{IntegralSize, TupleGet};
 
 macro_rules! tuple_get_impl {
@@ -25,31 +26,30 @@ macro_rules! tuple_get_impl {
 macro_rules! tuple_declare {
     ($tuple_id: ident,) => {};
     ($tuple_id: ident, $($idx: literal),* ; $idxn: literal) => {
-        #[derive(Clone, Copy)]
-        pub struct ${concat(Tuple,$idxn)}<$(${concat(V,$idx)}: IntegralSize),*>{$(${concat(v,$idx)}: ${concat(V,$idx)},)*}
-        impl<$(${concat(V,$idx)}: [const] IntegralSize),*> const IntegralSize for ${concat(Tuple,$idxn)}<$(${concat(V,$idx)}),*> {
+        // pub struct ${concat($tuple_id,$idxn)}<$(${concat(V,$idx)}: IntegralSize),*>{$(${concat(v,$idx)}: ${concat(V,$idx)},)*}
+        impl<$(${concat(V,$idx)}: [const] IntegralSize),*> const IntegralSize for ${concat($tuple_id,$idxn)}<$(${concat(V,$idx)}),*> {
             fn size(&self) -> usize {
                 1 $(* self.${concat(v,$idx)}.size())*
             }
         }
-        impl<$(${concat(V,$idx)}: IntegralSize),*> ${concat(Tuple,$idxn)}<$(${concat(V,$idx)}),*> {
-            pub(crate) const fn new($(${concat(v,$idx)}: ${concat(V,$idx)}),*) -> Self {
+        impl<$(${concat(V,$idx)}: IntegralSize),*> ${concat($tuple_id,$idxn)}<$(${concat(V,$idx)}),*> {
+            pub const fn new($(${concat(v,$idx)}: ${concat(V,$idx)}),*) -> Self {
                 Self{$(${concat(v,$idx)}),*}
             }
 
-            pub(crate) const fn get<const N: usize>(self) -> <Self as TupleGet<N>>::Elem
+            pub const fn get<const N: usize>(self) -> <Self as TupleGet<N>>::Elem
             where
                 Self: [const] TupleGet<N>,
             {
                 TupleGet::<N>::inner_get(self)
             }
-            pub(crate) const fn get_ref<const N: usize>(&self) -> &<Self as TupleGet<N>>::Elem
+            pub const fn get_ref<const N: usize>(&self) -> &<Self as TupleGet<N>>::Elem
             where
                 Self: [const] TupleGet<N>,
             {
                 TupleGet::<N>::inner_get_ref(self)
             }
-            pub(crate) const fn get_mut<const N: usize>(&mut self) -> &mut <Self as TupleGet<N>>::Elem
+            pub const fn get_mut<const N: usize>(&mut self) -> &mut <Self as TupleGet<N>>::Elem
             where
                 Self: [const] TupleGet<N>,
             {
@@ -57,7 +57,7 @@ macro_rules! tuple_declare {
             }
         }
 
-        tuple_get_impl!(${concat(Tuple,$idxn)} ; $($idx),* ; $idxn ; $($idx),*);
+        tuple_get_impl!(${concat($tuple_id,$idxn)} ; $($idx),* ; $idxn ; $($idx),*);
     };
 }
 
@@ -68,13 +68,13 @@ impl const IntegralSize for Tuple0 {
         0
     }
 }
-tuple_declare!(Tuple, 0; 1);
-tuple_declare!(Tuple, 0, 1; 2);
-tuple_declare!(Tuple, 0, 1, 2; 3);
-tuple_declare!(Tuple, 0, 1, 2, 3; 4);
-tuple_declare!(Tuple, 0, 1, 2, 3, 4; 5);
-tuple_declare!(Tuple, 0, 1, 2, 3, 4, 5; 6);
-tuple_declare!(Tuple, 0, 1, 2, 3, 4, 5, 6; 7);
-tuple_declare!(Tuple, 0, 1, 2, 3, 4, 5, 6, 7; 8);
-tuple_declare!(Tuple, 0, 1, 2, 3, 4, 5, 6, 7, 8; 9);
-tuple_declare!(Tuple, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9; 10);
+tuple_declare!(ShapeTuple, 0; 1);
+tuple_declare!(ShapeTuple, 0, 1; 2);
+tuple_declare!(ShapeTuple, 0, 1, 2; 3);
+tuple_declare!(ShapeTuple, 0, 1, 2, 3; 4);
+tuple_declare!(ShapeTuple, 0, 1, 2, 3, 4; 5);
+tuple_declare!(ShapeTuple, 0, 1, 2, 3, 4, 5; 6);
+tuple_declare!(ShapeTuple, 0, 1, 2, 3, 4, 5, 6; 7);
+tuple_declare!(ShapeTuple, 0, 1, 2, 3, 4, 5, 6, 7; 8);
+tuple_declare!(ShapeTuple, 0, 1, 2, 3, 4, 5, 6, 7, 8; 9);
+tuple_declare!(ShapeTuple, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9; 10);
