@@ -1,3 +1,5 @@
+use std::ops::DerefMut;
+
 use crate::{
     C, D,
     traits::{IsSame, Mod},
@@ -97,5 +99,17 @@ impl std::ops::Div<D> for D {
     fn div(self, rhs: D) -> Self::Output {
         assert!(self.0 % rhs.0 == 0, "{} not divisible by {}", self.0, rhs.0);
         D(self.0 / rhs.0)
+    }
+}
+
+impl PartialEq<usize> for D {
+    fn eq(&self, other: &usize) -> bool {
+        self.0 == *other
+    }
+}
+
+impl PartialEq<D> for usize {
+    fn eq(&self, other: &D) -> bool {
+        *self == other.0
     }
 }

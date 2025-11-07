@@ -12,7 +12,3 @@ mod tuple;
 pub use integer::{C, D};
 pub use traits::{Appendable, IntegralSize, TupleGet};
 pub use tuple::definition::*;
-
-fn void() {
-    ShapeTuple0 {};
-}
