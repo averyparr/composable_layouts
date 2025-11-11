@@ -1,5 +1,5 @@
 use super::definition::*;
-use crate::traits::{IntegralSize, TupleGet};
+use crate::traits::{IntegralSize, TupleGet, TupleSize};
 
 macro_rules! tuple_get_impl {
     ($tuple_id: ident ; $($idx: literal),* ; $idxn: literal ; $idximpl: literal) => {
@@ -32,6 +32,9 @@ macro_rules! tuple_declare {
                 1 $(* self.${concat(v,$idx)}.size())*
             }
         }
+        impl<$(${concat(V,$idx)}: [const] IntegralSize),*> const TupleSize for ${concat($tuple_id,$idxn)}<$(${concat(V,$idx)}),*> {
+            const SIZE: usize = 0 $(+ ($idx,1).1)*;
+        }
         impl<$(${concat(V,$idx)}: IntegralSize),*> ${concat($tuple_id,$idxn)}<$(${concat(V,$idx)}),*> {
             pub const fn new($(${concat(v,$idx)}: ${concat(V,$idx)}),*) -> Self {
                 Self{$(${concat(v,$idx)}),*}
@@ -61,13 +64,21 @@ macro_rules! tuple_declare {
     };
 }
 
-#[derive(Clone, Copy)]
-pub struct Tuple0 {}
-impl const IntegralSize for Tuple0 {
+impl ShapeTuple0 {
+    pub const fn new() -> Self {
+        Self {}
+    }
+}
+
+impl const IntegralSize for ShapeTuple0 {
     fn size(&self) -> usize {
         0
     }
 }
+impl const TupleSize for ShapeTuple0 {
+    const SIZE: usize = 0;
+}
+
 tuple_declare!(ShapeTuple, 0; 1);
 tuple_declare!(ShapeTuple, 0, 1; 2);
 tuple_declare!(ShapeTuple, 0, 1, 2; 3);

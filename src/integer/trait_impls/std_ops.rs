@@ -1,5 +1,3 @@
-use std::ops::DerefMut;
-
 use crate::{
     C, D,
     traits::{IsSame, Mod},

@@ -4,11 +4,23 @@ pub trait IntegralSize: Copy {
 }
 
 #[const_trait]
-pub trait TupleGet<const N: usize> {
+pub trait TupleSize: Copy {
+    const SIZE: usize;
+}
+
+#[const_trait]
+pub trait TupleGet<const N: usize>: Copy {
     type Elem;
     fn inner_get_ref(&self) -> &Self::Elem;
     fn inner_get_mut(&mut self) -> &mut Self::Elem;
     fn inner_get(self) -> Self::Elem;
+}
+
+#[const_trait]
+pub trait TupleSplit<const N: usize>: Copy {
+    type Head: Copy;
+    type Tail: Copy;
+    fn split(self) -> (Self::Head, Self::Tail);
 }
 
 #[const_trait]
